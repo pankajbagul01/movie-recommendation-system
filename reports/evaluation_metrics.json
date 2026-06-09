@@ -1,8 +1,8 @@
 {
-  "precision_at_k": 0.7417,
-  "recall_at_k": 0.9917,
-  "coverage": 1.0,
-  "evaluated_movies": 12,
+  "precision_at_k": 0.9171,
+  "recall_at_k": 0.0054,
+  "coverage": 0.9535,
+  "evaluated_movies": 4772,
   "k": 10,
-  "total_movies": 12
+  "total_movies": 4800
 }

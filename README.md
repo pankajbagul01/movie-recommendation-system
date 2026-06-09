@@ -22,7 +22,6 @@ dashboard analytics, API integration, and deployment-ready Flask structure.
 - [Key Features](#key-features)
 - [Tech Stack](#tech-stack)
 - [Demo Workflow](#demo-workflow)
-- [Screenshots](#screenshots)
 - [Machine Learning Pipeline](#machine-learning-pipeline)
 - [Recommendation Algorithm](#recommendation-algorithm)
 - [Evaluation Metrics](#evaluation-metrics)
@@ -59,11 +58,11 @@ Example:
 Input: Avatar
 
 Top recommendations:
-1. John Carter
-2. Star Trek
-3. Guardians of the Galaxy
-4. The Matrix
-5. Interstellar
+1. Titan A.E.
+2. Small Soldiers
+3. Independence Day
+4. Aliens vs Predator: Requiem
+5. Predators
 ```
 
 ## Key Features
@@ -109,28 +108,6 @@ Top recommendations:
 5. The top 10 most similar movies are displayed.
 6. TMDB metadata is fetched or loaded from cache.
 7. The UI shows posters, ratings, genres, release dates, and confidence scores.
-
-## Screenshots
-
-Add screenshots in `reports/screenshots/` before publishing your GitHub
-repository.
-
-Recommended screenshot files:
-
-| Page | Suggested File |
-| --- | --- |
-| Home page with search and trending movies | `reports/screenshots/home.png` |
-| Recommendation results page | `reports/screenshots/recommendations.png` |
-| Analytics dashboard | `reports/screenshots/analytics.png` |
-| About / ML pipeline page | `reports/screenshots/about.png` |
-
-You can embed them like this after adding the images:
-
-```markdown
-![Home Page](reports/screenshots/home.png)
-![Recommendations](reports/screenshots/recommendations.png)
-![Analytics Dashboard](reports/screenshots/analytics.png)
-```
 
 ## Machine Learning Pipeline
 
@@ -219,17 +196,18 @@ reports/figures/genre_distribution.png
 reports/figures/top_recommended_movies.png
 ```
 
-Current sample-model metrics:
+Current full-dataset metrics:
 
 | Metric | Value |
 | --- | ---: |
-| Precision@10 | 0.7417 |
-| Recall@10 | 0.9917 |
-| Coverage | 1.0000 |
+| Movies indexed | 4,800 |
+| Features used | 5,000 |
+| Precision@10 | 0.9171 |
+| Recall@10 | 0.0054 |
+| Coverage | 0.9535 |
 
-These sample metrics are generated from the built-in demo dataset. After adding
-the full TMDB 5000 CSV files, run preprocessing again to generate full-dataset
-metrics.
+These metrics are generated from the TMDB 5000 dataset after preprocessing the
+full local CSV files.
 
 ## Project Structure
 
@@ -273,7 +251,6 @@ movie-recommendation-system/
 |   +-- project_report.md
 |   +-- evaluation_metrics.json
 |   +-- figures/
-|   +-- screenshots/
 +-- tests/
     +-- test_recommendation_pipeline.py
 ```
@@ -283,7 +260,7 @@ movie-recommendation-system/
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/movie-recommendation-system.git
+git clone https://github.com/pankajbagul01/movie-recommendation-system.git
 cd movie-recommendation-system
 ```
 
@@ -428,15 +405,15 @@ Python files.
 
 ## Results
 
-Sample recommendation for `Avatar`:
+Recommendation output for `Avatar` after building with the full TMDB dataset:
 
 | Rank | Movie | Similarity Score |
 | ---: | --- | ---: |
-| 1 | John Carter | 0.2798 |
-| 2 | Star Trek | 0.2502 |
-| 3 | Guardians of the Galaxy | 0.2331 |
-| 4 | The Matrix | 0.1865 |
-| 5 | Interstellar | 0.1435 |
+| 1 | Titan A.E. | 0.2537 |
+| 2 | Small Soldiers | 0.2511 |
+| 3 | Independence Day | 0.2438 |
+| 4 | Aliens vs Predator: Requiem | 0.2413 |
+| 5 | Predators | 0.2400 |
 
 Generated visual reports:
 
@@ -474,6 +451,5 @@ This project is suitable for a resume or GitHub portfolio because it shows:
 
 - Keep `.env`, `.venv`, `__pycache__`, and local logs out of GitHub.
 - Do not upload the raw Kaggle CSV files unless the dataset license allows it.
-- Add screenshots to `reports/screenshots/`.
-- Regenerate model artifacts with the full dataset before final submission.
-- Update the repository URL in the clone command after creating your GitHub repo.
+- Check that the full-dataset model artifacts are present in `model/`.
+- Run tests before the final push.

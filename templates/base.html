@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Movie Recommendation System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="site-header">
+            <nav class="nav-wrap" aria-label="Primary navigation">
+                <a class="brand" href="{{ url_for('index') }}">
+                    <span class="brand-mark" aria-hidden="true">M</span>
+                    <span>MovieML</span>
+                </a>
+                <div class="nav-links">
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('analytics') }}">Analytics</a>
+                    <a href="{{ url_for('about') }}">About</a>
+                    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3a1 1 0 0 1 1 1v1.2a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1Zm0 14.6a5.6 5.6 0 1 0 0-11.2 5.6 5.6 0 0 0 0 11.2Zm8-6.6a1 1 0 0 1 1 1 1 1 0 0 1-1 1h-1.2a1 1 0 1 1 0-2H20ZM5.2 11a1 1 0 1 1 0 2H4a1 1 0 1 1 0-2h1.2Zm12.9-6.5a1 1 0 0 1 1.4 1.4l-.8.8a1 1 0 0 1-1.4-1.4l.8-.8ZM6.7 17.3a1 1 0 0 1 0 1.4l-.8.8a1 1 0 0 1-1.4-1.4l.8-.8a1 1 0 0 1 1.4 0Zm12 0 .8.8a1 1 0 0 1-1.4 1.4l-.8-.8a1 1 0 1 1 1.4-1.4ZM5.9 4.5l.8.8a1 1 0 1 1-1.4 1.4l-.8-.8a1 1 0 1 1 1.4-1.4ZM12 17.8a1 1 0 0 1 1 1V20a1 1 0 1 1-2 0v-1.2a1 1 0 0 1 1-1Z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+            {% if sample_model %}
+                <div class="status-banner">
+                    Demo sample model loaded. Add the TMDB CSV files and run <code>python preprocessing.py</code> for the full dataset.
+                </div>
+            {% endif %}
+            {% if not model_ready %}
+                <div class="status-banner warning">
+                    {{ model_error }}
+                </div>
+            {% endif %}
+        </header>
+
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <span>Content-based movie recommendations with Flask, NLP, and cosine similarity.</span>
+            <span>{{ metadata.movie_count or 0 }} movies indexed</span>
+        </footer>
+    </div>
+    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+        <div class="loader"></div>
+    </div>
+</body>
+</html>

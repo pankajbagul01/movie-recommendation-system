@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="513" viewBox="0 0 342 513" role="img" aria-labelledby="title desc">
+  <title id="title">Poster unavailable</title>
+  <desc id="desc">A neutral movie poster placeholder.</desc>
+  <rect width="342" height="513" fill="#202422"/>
+  <rect x="28" y="28" width="286" height="457" rx="8" fill="#f7f4ee"/>
+  <rect x="58" y="78" width="226" height="160" rx="8" fill="#d7ddd8"/>
+  <path d="M103 134h136v48H103z" fill="#24736f"/>
+  <circle cx="135" cy="158" r="17" fill="#f7f4ee"/>
+  <path d="M163 135l42 23-42 23z" fill="#f7f4ee"/>
+  <rect x="58" y="280" width="226" height="20" rx="4" fill="#202422"/>
+  <rect x="58" y="318" width="172" height="14" rx="4" fill="#66727a"/>
+  <rect x="58" y="348" width="196" height="14" rx="4" fill="#66727a"/>
+  <rect x="58" y="408" width="96" height="30" rx="6" fill="#d8912c"/>
+</svg>

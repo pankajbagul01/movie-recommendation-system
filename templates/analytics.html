@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics | MovieML{% endblock %}
+
+{% block content %}
+<section class="content-band">
+    <div class="content-wrap section-heading">
+        <div>
+            <p class="eyebrow">Dashboard</p>
+            <h1>Catalog analytics</h1>
+        </div>
+    </div>
+
+    {% if error %}
+        <div class="content-wrap empty-state">{{ error }}</div>
+    {% elif analytics %}
+        <div class="content-wrap stats-grid">
+            <div class="stat-card">
+                <span>Total Movies</span>
+                <strong>{{ analytics.total_movies }}</strong>
+            </div>
+            <div class="stat-card">
+                <span>Total Genres</span>
+                <strong>{{ analytics.total_genres }}</strong>
+            </div>
+            <div class="stat-card">
+                <span>Average Rating</span>
+                <strong>{{ analytics.average_rating or "N/A" }}</strong>
+            </div>
+        </div>
+
+        <div class="content-wrap analytics-grid">
+            <section class="chart-panel">
+                <h2>Most common genres</h2>
+                <canvas data-chart="genres"></canvas>
+            </section>
+            <section class="chart-panel">
+                <h2>Genre share</h2>
+                <canvas data-chart="genrePie"></canvas>
+            </section>
+            <section class="chart-panel">
+                <h2>Top actors</h2>
+                <canvas data-chart="actors"></canvas>
+            </section>
+            <section class="chart-panel">
+                <h2>Top directors</h2>
+                <canvas data-chart="directors"></canvas>
+            </section>
+            <section class="chart-panel">
+                <h2>Rating histogram</h2>
+                <canvas data-chart="ratings"></canvas>
+            </section>
+            <section class="chart-panel">
+                <h2>Popularity histogram</h2>
+                <canvas data-chart="popularity"></canvas>
+            </section>
+        </div>
+        <script id="analytics-data" type="application/json">{{ chart_data | tojson }}</script>
+    {% endif %}
+</section>
+{% endblock %}

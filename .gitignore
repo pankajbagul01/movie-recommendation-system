@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+*.log
+model/tmdb_cache.json
+dataset/tmdb_5000_movies.csv
+dataset/tmdb_5000_credits.csv

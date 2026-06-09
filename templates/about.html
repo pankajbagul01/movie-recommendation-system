@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}About | MovieML{% endblock %}
+
+{% block content %}
+<section class="content-band">
+    <div class="content-wrap about-layout">
+        <div>
+            <p class="eyebrow">Approach</p>
+            <h1>Content-based filtering built from movie metadata.</h1>
+            <p>
+                The system recommends movies by comparing the content profile of one movie against every
+                other movie in the catalog. Each profile is created from genres, keywords, top cast members,
+                director, and overview text.
+            </p>
+        </div>
+        <div class="about-stack">
+            <section>
+                <h2>Machine learning pipeline</h2>
+                <p>
+                    TMDB movie and credits files are merged on title, duplicate records are removed, missing
+                    values are handled, JSON-like fields are parsed, and the final tags field is normalized
+                    through lowercasing, tokenization, stop-word removal, and Porter stemming.
+                </p>
+            </section>
+            <section>
+                <h2>Vectorization</h2>
+                <p>
+                    CountVectorizer converts cleaned tags into sparse bag-of-words vectors using
+                    <code>max_features=5000</code> and English stop words. This keeps the model interpretable
+                    and efficient for the TMDB 5000 dataset.
+                </p>
+            </section>
+            <section>
+                <h2>Cosine similarity</h2>
+                <p>
+                    Cosine similarity measures the angle between two movie vectors. Movies with more shared
+                    semantic signals receive higher scores, which are shown as recommendation confidence.
+                </p>
+            </section>
+            <section>
+                <h2>Evaluation</h2>
+                <p>
+                    Offline evaluation computes Precision@K, Recall@K, and catalog coverage using genre
+                    overlap as an interpretable relevance proxy, then stores graphs for similarity,
+                    genre distribution, and top recommended movies in the reports folder.
+                </p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

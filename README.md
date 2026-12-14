@@ -398,6 +398,16 @@ For platforms such as Render or Railway, use:
 gunicorn wsgi:app
 ```
 
+### Deploy a live version
+
+Create a free Render Web Service from this repository using the included
+`render.yaml` Blueprint:
+
+1. Open [Render](https://dashboard.render.com/select-repo?provider=github).
+2. Connect `pankajbagul01/movie-recommendation-system`.
+3. Select **Blueprint** and approve the `render.yaml` configuration.
+4. Use `/health` to verify that the generated live URL is ready.
+
 The app also includes a GitHub Actions workflow at
 `.github/workflows/ci.yml`. On every push or pull request to `main`, it installs
 dependencies, builds the sample model, runs tests, and compile-checks the main
